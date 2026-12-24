@@ -1,8 +1,8 @@
 {
   "id": "missav",
   "name": "MissAV",
-  "version": "1.0.7",
-  "description": "分类视频 · 在线搜索 · 播放镜像优化",
+  "version": "1.0.9",
+  "description": "分类视频 · 在线搜索 · 播放镜像优化（v1.0.9：live/ai/ws 被 Cloudflare 403，改走 missav.media 与 mrst.one 镜像）",
   "runtime": "js",
   "api": 1,
   "adult": true,
@@ -17,7 +17,12 @@
     "www.missav.fans",
     "missav.media",
     "www.missav.media",
-    "surrit.com"
+    "surrit.com",
+    "*.surrit.com",
+    "mrstcdn.store",
+    "*.mrstcdn.store",
+    "missav.mrst.one",
+    "www.missav.mrst.one"
   ],
   "capabilities": [
     "search"
@@ -32,9 +37,11 @@
     "missav.fans",
     "www.missav.fans",
     "missav.media",
-    "www.missav.media"
+    "www.missav.media",
+    "missav.mrst.one",
+    "www.missav.mrst.one"
   ],
-  "baseUrl": "https://missav.ai",
+  "baseUrl": "https://missav.media",
   "allowEmptyCatalog": true,
   "noHostRotation": true,
   "browserFingerprint": true

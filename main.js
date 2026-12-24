@@ -1,12 +1,10 @@
-const siteBaseUrl = "https://missav.ws";
+const siteBaseUrl = "https://missav.media";
 const siteCandidates = [
-  "https://missav.ws",
-  "https://missav.ai",
-  "https://missav.live",
-  "https://missav.fans",
   "https://missav.media",
+  "https://missav.mrst.one",
+  "https://missav.fans",
 ];
-const userAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36";
+const userAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36";
 const channel = "MissAV";
 
 const slugPattern = /^[a-z0-9][a-z0-9._-]{0,127}$/;
@@ -556,7 +554,7 @@ function fetchPage(paths, accept) {
   const bases = siteBases();
   let lastError = null;
   // 记住域名后最多再试 2 个备用站，避免每次全量遍历
-  const maxBases = bases.length > 0 && siteCandidates.includes(bases[0]) ? Math.min(bases.length, 3) : bases.length;
+  const maxBases = bases.length; // v1.0.8: 前几个域名被 Cloudflare 拦截时也要试到后面的镜像
   for (let bi = 0; bi < maxBases; bi++) {
     const base = bases[bi];
     for (const path of paths) {
